@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.1] - 2026-12-21
+
+- Security update of Go and its dependencies. Scanners flagged the 4.1.0 binaries for CVE-2026-33814 and CVE-2026-39821 in `golang.org/x/net` v0.39.0. With the versions below, `govulncheck` reports no known vulnerabilities (4.1.0: 13 with reachable code):
+  - `golang.org/x/net` v0.65.0 (was v0.39.0), together with `golang.org/x/sys` v0.51.0, `golang.org/x/term` v0.49.0 and `golang.org/x/text` v0.45.0;
+  - `github.com/moby/spdystream` v0.5.1 (was v0.5.0), which fixes CVE-2026-35469 in the SPDY streams used for Kubernetes collections;
+  - DDC is built with Go 1.27.5 (was 1.27.4), which fixes the standard-library advisories of that release.
+
 ## [4.1.0] - 2026-11-12
 
 - **macOS 13 Ventura or newer is now required** (was macOS 11). DDC is built with Go 1.27.4. `godebug default=go1.24` keeps Go 1.24's runtime defaults, so TLS, certificate and URL handling behave as before.
