@@ -56,10 +56,13 @@ if ! type "x86_64-linux-musl-cc" > /dev/null; then
     echo "####################################"
     echo "## running make with $JOBS job(s) ##" 
     echo "####################################"
-    TARGET=x86_64-linux-musl make -j$JOBS
-    TARGET=x86_64-linux-musl make -j$JOBS install
-    TARGET=aarch64-linux-musl make -j$JOBS
-    TARGET=aarch64-linux-musl make -j$JOBS install
+    # musl-cross-make downloads the GNU sources from ftpmirror.gnu.org by default, which can
+    # redirect to a mirror with a broken TLS certificate — use the primary GNU server instead.
+    GNU_SITE=https://ftp.gnu.org/gnu
+    TARGET=x86_64-linux-musl make -j$JOBS GNU_SITE=$GNU_SITE
+    TARGET=x86_64-linux-musl make -j$JOBS GNU_SITE=$GNU_SITE install
+    TARGET=aarch64-linux-musl make -j$JOBS GNU_SITE=$GNU_SITE
+    TARGET=aarch64-linux-musl make -j$JOBS GNU_SITE=$GNU_SITE install
     cd $OLDIR
 
     MUSL_BIN="$HOME/musl-build/output/bin/"
